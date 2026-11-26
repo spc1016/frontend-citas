@@ -1,32 +1,84 @@
+import apiClient from "./apiClient";
+
 /**
- * Servicio de citas médicas (`citas`).
- *
- * Endpoints de referencia (CONSTITUTION.md):
- * - GET  /dates           (requiere JWT) -> 200 [{ username, date, center, created_at }]
- * - GET  /date/getByUser  (requiere JWT) -> 200 [{ username, date, center, created_at }]
- * - POST /date/getByDay   (requiere JWT): { day* ("DD/MM/YYYY") } -> 200 [...]
- * - POST /date/create     (requiere JWT): { center*, date* ("DD/MM/YYYY HH:00:00") } -> 201 { msg }
- * - POST /date/delete     (requiere JWT): { center*, date* ("DD/MM/YYYY HH:00:00") } -> 200 { msg }
- *
- * TODO: Importar `apiClient` desde `./apiClient` e implementar con `async / await` + `try / catch`.
+ * Obtiene todas las citas médicas registradas (requiere JWT).
+ * @returns {Promise<Array<{ username: string, date: string, center: string, created_at: string }>>}
  */
-
 export async function getAllAppointments() {
-  throw new Error("TODO: Implementar getAllAppointments() -> GET /dates");
+  try {
+    const { data } = await apiClient.get("/dates");
+    return data;
+  } catch (error) {
+    const message =
+      error.response?.data?.msg ||
+      "No se pudieron obtener todas las citas.";
+    throw new Error(message);
+  }
 }
 
+/**
+ * Obtiene las citas del usuario autenticado (requiere JWT).
+ * @returns {Promise<Array<{ username: string, date: string, center: string, created_at: string }>>}
+ */
 export async function getMyAppointments() {
-  throw new Error("TODO: Implementar getMyAppointments() -> GET /date/getByUser");
+  try {
+    const { data } = await apiClient.get("/date/getByUser");
+    return data;
+  } catch (error) {
+    const message =
+      error.response?.data?.msg ||
+      "No se pudieron obtener tus citas.";
+    throw new Error(message);
+  }
 }
 
+/**
+ * Filtra las citas de un día concreto usando POST según el contrato de la API (requiere JWT).
+ * @param {string} day - Fecha en formato "DD/MM/YYYY"
+ * @returns {Promise<Array<{ username: string, date: string, center: string, created_at: string }>>}
+ */
 export async function getAppointmentsByDay(day) {
-  throw new Error(`TODO: Implementar getAppointmentsByDay(${day}) -> POST /date/getByDay`);
+  try {
+    const { data } = await apiClient.post("/date/getByDay", { day });
+    return data;
+  } catch (error) {
+    const message =
+      error.response?.data?.msg ||
+      "No se pudieron filtrar las citas por día.";
+    throw new Error(message);
+  }
 }
 
+/**
+ * Crea una nueva cita médica (requiere JWT).
+ * @param {{ center: string, date: string }} appointmentData - `date` en formato "DD/MM/YYYY HH:00:00"
+ * @returns {Promise<{ msg: string }>}
+ */
 export async function createAppointment(appointmentData) {
-  throw new Error(`TODO: Implementar createAppointment() con ${JSON.stringify(appointmentData)}`);
+  try {
+    const { data } = await apiClient.post("/date/create", appointmentData);
+    return data;
+  } catch (error) {
+    const message =
+      error.response?.data?.msg ||
+      "No se pudo crear la cita médica.";
+    throw new Error(message);
+  }
 }
 
+/**
+ * Cancela una cita existente mediante POST (borrado lógico en backend, requiere JWT).
+ * @param {{ center: string, date: string }} appointmentData - `date` en formato "DD/MM/YYYY HH:00:00"
+ * @returns {Promise<{ msg: string }>}
+ */
 export async function deleteAppointment(appointmentData) {
-  throw new Error(`TODO: Implementar deleteAppointment() con ${JSON.stringify(appointmentData)}`);
+  try {
+    const { data } = await apiClient.post("/date/delete", appointmentData);
+    return data;
+  } catch (error) {
+    const message =
+      error.response?.data?.msg ||
+      "No se pudo cancelar la cita médica.";
+    throw new Error(message);
+  }
 }

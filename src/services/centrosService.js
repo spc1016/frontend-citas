@@ -1,17 +1,34 @@
-/**
- * Servicio de centros médicos (`centros`).
- *
- * Endpoints de referencia (CONSTITUTION.md):
- * - GET  /centers (requiere JWT) -> 200 [{ name, address, phone }]
- * - POST /centers (requiere JWT): { name*, address*, phone } -> 201 { msg } / 409 / 422
- *
- * TODO: Importar `apiClient` desde `./apiClient` e implementar con `async / await` + `try / catch`.
- */
+import apiClient from "./apiClient";
 
+/**
+ * Obtiene el listado de todos los centros médicos disponibles (requiere JWT).
+ * @returns {Promise<Array<{ name: string, address: string, phone?: string }>>}
+ */
 export async function getCenters() {
-  throw new Error("TODO: Implementar getCenters() -> GET /centers");
+  try {
+    const { data } = await apiClient.get("/centers");
+    return data;
+  } catch (error) {
+    const message =
+      error.response?.data?.msg ||
+      "No se pudieron obtener los centros médicos.";
+    throw new Error(message);
+  }
 }
 
+/**
+ * Crea un nuevo centro médico (requiere JWT).
+ * @param {{ name: string, address: string, phone?: string }} centerData
+ * @returns {Promise<{ msg: string }>}
+ */
 export async function createCenter(centerData) {
-  throw new Error(`TODO: Implementar createCenter() con ${JSON.stringify(centerData)}`);
+  try {
+    const { data } = await apiClient.post("/centers", centerData);
+    return data;
+  } catch (error) {
+    const message =
+      error.response?.data?.msg ||
+      "No se pudo crear el centro médico.";
+    throw new Error(message);
+  }
 }

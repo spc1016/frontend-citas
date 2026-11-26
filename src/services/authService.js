@@ -1,26 +1,54 @@
+import apiClient from "./apiClient";
+import { clearToken, getToken, setToken } from "../utils/session";
+
 /**
- * Servicio de autenticación (`auth`).
- *
- * Endpoints de referencia (CONSTITUTION.md):
- * - POST /register (sin JWT): { username*, password*, name, lastname, email, phone, date ("DD/MM/YYYY") } -> 201 { msg }
- * - POST /login    (sin JWT): { username*, password* } -> 200 { access_token } / 401
- *
- * TODO: Importar `apiClient` desde `./apiClient` e implementar con `async / await` + `try / catch`.
+ * Inicia sesión con las credenciales del usuario y guarda el JWT en localStorage.
+ * @param {{ username: string, password: string }} credentials
+ * @returns {Promise<{ access_token: string }>}
  */
-
 export async function login(credentials) {
-  throw new Error(`TODO: Implementar login() con ${JSON.stringify(credentials)}`);
+  try {
+    const { data } = await apiClient.post("/login", credentials);
+    if (data?.access_token) {
+      setToken(data.access_token);
+    }
+    return data;
+  } catch (error) {
+    const message =
+      error.response?.data?.msg ||
+      "No se pudo iniciar sesión. Verifica tus credenciales.";
+    throw new Error(message);
+  }
 }
 
+/**
+ * Registra un nuevo usuario en el sistema.
+ * @param {{ username: string, password: string, name?: string, lastname?: string, email?: string, phone?: string, date?: string }} userData
+ * @returns {Promise<{ msg: string }>}
+ */
 export async function register(userData) {
-  throw new Error(`TODO: Implementar register() con ${JSON.stringify(userData)}`);
+  try {
+    const { data } = await apiClient.post("/register", userData);
+    return data;
+  } catch (error) {
+    const message =
+      error.response?.data?.msg ||
+      "No se pudo completar el registro. Revisa los datos.";
+    throw new Error(message);
+  }
 }
 
+/**
+ * Cierra la sesión eliminando el token JWT almacenado.
+ */
 export function logout() {
-  // TODO: Eliminar el token JWT de localStorage
+  clearToken();
 }
 
+/**
+ * Indica si existe un token JWT guardado en la sesión actual.
+ * @returns {boolean}
+ */
 export function isAuthenticated() {
-  // TODO: Comprobar si existe un token válido en localStorage
-  return false;
+  return Boolean(getToken());
 }
