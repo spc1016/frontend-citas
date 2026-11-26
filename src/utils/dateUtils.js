@@ -1,19 +1,34 @@
-/**
- * Utilidades de formateo y parseo de fechas con `dayjs`.
- *
- * Formatos requeridos por la API (CONSTITUTION.md):
- * - Fecha de nacimiento / filtro por día: "DD/MM/YYYY"
- * - Fecha y hora de cita: "DD/MM/YYYY HH:00:00"
- *
- * TODO: Importar `dayjs` (y plugins como `customParseFormat` si se necesitan).
- */
+import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
+
+dayjs.extend(customParseFormat);
 
 export function formatToApiDate(dateInput) {
-  // TODO: Formatear a "DD/MM/YYYY" usando dayjs
-  return String(dateInput ?? "");
+  if(!dateInput) return "";
+
+  const parsed = dayjs(dateInput);
+  if(!parsed.isValid()) return"";
+
+  return parsed.format("DD/MM/YYYY");
 }
 
-export function formatToApiDateTime(dateTimeInput) {
-  // TODO: Formatear a "DD/MM/YYYY HH:00:00" usando dayjs
-  return String(dateTimeInput ?? "");
+export function formatToApiDateTime(dateInput, hour) {
+  if (!dateInput || hour === undefined || hour === null || hour === "") {
+    return "";
+  }
+
+  const parsed = dayjs(dateInput);
+  const numericHour = Number(hour);
+
+  if (!parsed.isValid() || Number.isNaN(numericHour) || numericHour < 0 || numericHour > 23) {
+    return "";
+  }
+  return parsed.hour(numericHour).minute(0).second(0).format("DD/MM/YYYY HH:00:00");
+}
+
+export function formatDateForInput(apiDate) {
+  if (!apiDate) return "";
+  const parsed = dayjs(apiDate, "DD/MM/YYYY", true);
+  if (!parsed.isValid()) return "";
+  return parsed.format("YYYY-MM-DD");
 }
