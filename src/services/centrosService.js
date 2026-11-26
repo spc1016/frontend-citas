@@ -12,7 +12,7 @@ export async function getCenters() {
     const message =
       error.response?.data?.msg ||
       "No se pudieron obtener los centros médicos.";
-    throw new Error(message);
+    throw new Error(message, { cause: error });
   }
 }
 
@@ -29,6 +29,6 @@ export async function createCenter(centerData) {
     const message =
       error.response?.data?.msg ||
       "No se pudo crear el centro médico.";
-    throw new Error(message);
+    throw new Error(message, { cause: error });
   }
 }

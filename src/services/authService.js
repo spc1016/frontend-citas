@@ -17,7 +17,7 @@ export async function login(credentials) {
     const message =
       error.response?.data?.msg ||
       "No se pudo iniciar sesión. Verifica tus credenciales.";
-    throw new Error(message);
+    throw new Error(message, { cause: error });
   }
 }
 
@@ -34,7 +34,7 @@ export async function register(userData) {
     const message =
       error.response?.data?.msg ||
       "No se pudo completar el registro. Revisa los datos.";
-    throw new Error(message);
+    throw new Error(message, { cause: error });
   }
 }
 

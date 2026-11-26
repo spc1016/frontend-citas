@@ -12,6 +12,6 @@ export async function getProfile() {
     const message =
       error.response?.data?.msg ||
       "No se pudo cargar el perfil del usuario.";
-    throw new Error(message);
+    throw new Error(message, { cause: error });
   }
 }
