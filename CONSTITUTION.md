@@ -1,8 +1,8 @@
 # Constitución del Proyecto — `frontend-citas` (Opción C: Nivel Avanzado)
 
-- **Versión:** `1.0.0`
+- **Versión:** `1.1.0`
 - **Fecha de ratificación:** `2026-11-25`
-- **Última actualización:** `2026-11-25`
+- **Última actualización:** `2026-11-26`
 - **Proyecto:** Aplicación Web RESTful para Gestión de Citas Médicas (`frontend-citas` ↔ `api-citas-flask`)
 
 ---
@@ -79,8 +79,8 @@ Todos los endpoints marcados con **JWT** requieren la cabecera `Authorization: B
 
 | # | Módulo | Método | Endpoint | JWT | Body / Parámetros JSON | Respuesta esperada | Integrado |
 | :-: | :--- | :-: | :--- | :-: | :--- | :--- | :-: |
-| 1 | Auth | `POST` | `/register` | No | `{ username*, password*, name, lastname, email, phone, date ("DD/MM/YYYY") }` | `201` `{ msg }` | [ ] |
-| 2 | Auth | `POST` | `/login` | No | `{ username*, password* }` | `200` `{ access_token }` / `401` | [ ] |
+| 1 | Auth | `POST` | `/register` | No | `{ username*, password*, name, lastname, email, phone, date ("DD/MM/YYYY") }` | `201` `{ msg }` | [x] |
+| 2 | Auth | `POST` | `/login` | No | `{ username*, password* }` | `200` `{ access_token }` / `401` | [x] |
 | 3 | Usuarios | `GET` | `/profile` | Sí | Ninguno | `200` `{ username, name, lastname, email, phone, date }` | [ ] |
 | 4 | Centros | `GET` | `/centers` | Sí | Ninguno | `200` `[{ name, address, phone }]` | [ ] |
 | 5 | Centros | `POST` | `/centers` | Sí | `{ name*, address*, phone }` | `201` `{ msg }` / `409` / `422` | [ ] |
@@ -114,10 +114,10 @@ Todos los endpoints marcados con **JWT** requieren la cabecera `Authorization: B
   - Formateadores de fecha con `dayjs` (`DD/MM/YYYY` y `DD/MM/YYYY HH:00:00`)
   - Esquemas de validación con `zod` para registro, login, centros y citas
 - [ ] **Fase 4 — Interfaz de Usuario (`src/views/` y `src/components/`):**
-  - Vistas de Login / Registro y protección de rutas/vistas autenticadas
-  - Vista de Perfil (`/profile`)
-  - Gestión de Centros (listado + creación)
-  - Gestión de Citas (mis citas, todas las citas, filtro por día, crear cita, cancelar cita con `sweetalert2`)
+  - [x] Vistas de Login / Registro y protección de rutas/vistas autenticadas (`LoginView.jsx`, `ProtectedRoute.jsx`)
+  - [ ] Vista de Perfil (`/profile`)
+  - [ ] Gestión de Centros (listado + creación)
+  - [ ] Gestión de Citas (mis citas, todas las citas, filtro por día, crear cita, cancelar cita con `sweetalert2`)
 - [ ] **Fase 5 — Documentación Técnica:** Redactar `DOCUMENTACION_TECNICA.md` (o PDF) siguiendo los 7 apartados exigidos.
 - [ ] **Fase 6 — Preparación de Defensa:** Practicar trazabilidad de acciones y diagnóstico rápido con DevTools (`Console` + `Network`).
 
