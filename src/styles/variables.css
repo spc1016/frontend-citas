@@ -1,0 +1,9 @@
+/* Variables CSS globales del proyecto (colores, tipografía, espaciados) */
+:root {
+  --color-primary: #2563eb;
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-border: #e2e8f0;
+  --radius-md: 8px;
+}
