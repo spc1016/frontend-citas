@@ -105,12 +105,12 @@ Todos los endpoints marcados con **JWT** requieren la cabecera `Authorization: B
 - [x] **Fase 3 (inicio):** Creado y validado `src/services/apiClient.js` con `baseURL` desde `.env` e interceptor automático de token JWT.
 
 ### Pendiente (Próximos pasos en orden)
-- [ ] **Fase 3 — Capa de Servicios:**
+- [x] **Fase 3 — Capa de Servicios:**
   - `src/services/authService.js` (`/login`, `/register`, `logout`, `isAuthenticated`)
   - `src/services/usuariosService.js` (`/profile`)
   - `src/services/centrosService.js` (`GET /centers`, `POST /centers`)
   - `src/services/citasService.js` (`/dates`, `/date/getByUser`, `/date/getByDay`, `/date/create`, `/date/delete`)
-- [ ] **Fase 3.5 — Utilidades (`src/utils/`):**
+- [x] **Fase 3.5 — Utilidades (`src/utils/`):**
   - Formateadores de fecha con `dayjs` (`DD/MM/YYYY` y `DD/MM/YYYY HH:00:00`)
   - Esquemas de validación con `zod` para registro, login, centros y citas
 - [ ] **Fase 4 — Interfaz de Usuario (`src/views/` y `src/components/`):**

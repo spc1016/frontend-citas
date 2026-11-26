@@ -1,7 +1,10 @@
 /**
- * Componente envoltorio para proteger vistas que requieren autenticación JWT.
- * TODO: Comprobar sesión activa y redirigir o mostrar LoginView si no hay token.
+ * Protege las vistas privadas comprobando si existe sesión activa.
  */
-export default function ProtectedRoute({ children }) {
+export default function ProtectedRoute({ isAuth, fallback, children }) {
+  if (!isAuth) {
+    return fallback;
+  }
+
   return <>{children}</>;
 }
