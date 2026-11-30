@@ -21,10 +21,16 @@ const AVAILABLE_HOURS = [
   "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
 ];
 
-const INITIAL_FORM = {
-  center: "",
-  day: "",
-  hour: "09",
+const getFirstValidHourForDay = (day) =>
+  AVAILABLE_HOURS.find((h) => !isPastHourForDay(day, h)) ?? "";
+
+const getInitialForm = () => {
+  const today = getTodayInputDate();
+  return {
+    center: "",
+    day: today,
+    hour: getFirstValidHourForDay(today),
+  };
 };
 
 export default function AppointmentsView() {
@@ -36,7 +42,7 @@ export default function AppointmentsView() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const [formData, setFormData] = useState(INITIAL_FORM);
+  const [formData, setFormData] = useState(getInitialForm);
   const [formErrors, setFormErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
 
@@ -118,9 +124,21 @@ export default function AppointmentsView() {
 
   const handleFormChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => {
+      if (name !== "day") {
+        return { ...prev, [name]: value };
+      }
+      const nextHour =
+        prev.hour && !isPastHourForDay(value, prev.hour)
+          ? prev.hour
+          : getFirstValidHourForDay(value);
+      return { ...prev, day: value, hour: nextHour };
+    });
     if (formErrors[name]) {
       setFormErrors((prev) => ({ ...prev, [name]: "" }));
+    }
+    if ((name === "day" || name === "hour") && formErrors.date) {
+      setFormErrors((prev) => ({ ...prev, date: "" }));
     }
   };
 
@@ -143,7 +161,7 @@ export default function AppointmentsView() {
       setSubmitting(true);
       const res = await createAppointment(validation.data);
       await Swal.fire("Cita creada", res.msg || "Cita reservada correctamente", "success");
-      setFormData(INITIAL_FORM);
+      setFormData(getInitialForm());
       await fetchByMode(filterMode);
     } catch (err) {
       Swal.fire("Error al crear cita", err.message, "error");
@@ -220,6 +238,9 @@ export default function AppointmentsView() {
               value={formData.hour}
               onChange={handleFormChange}
             >
+              {!formData.hour && (
+                <option value="">Sin horas disponibles hoy</option>
+              )}
               {AVAILABLE_HOURS.map((h) => (
                 <option key={h} value={h} disabled={isPastHourForDay(formData.day, h)}>
                   {h}:00
