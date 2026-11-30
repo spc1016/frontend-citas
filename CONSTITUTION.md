@@ -1,6 +1,6 @@
 # Constitución del Proyecto — `frontend-citas` (Opción C: Nivel Avanzado)
 
-- **Versión:** `1.2.0`
+- **Versión:** `1.3.0`
 - **Fecha de ratificación:** `2026-11-25`
 - **Última actualización:** `2026-11-30`
 - **Proyecto:** Aplicación Web RESTful para Gestión de Citas Médicas (`frontend-citas` ↔ `api-citas-flask`)
@@ -118,7 +118,7 @@ Todos los endpoints marcados con **JWT** requieren la cabecera `Authorization: B
   - [x] Vista de Perfil (`/profile`)
   - [x] Gestión de Centros (listado + creación)
   - [x] Gestión de Citas (mis citas, todas las citas, filtro por día, crear cita, cancelar cita con `sweetalert2`)
-- [ ] **Fase 5 — Documentación Técnica:** Redactar `DOCUMENTACION_TECNICA.md` (o PDF) siguiendo los 7 apartados exigidos.
+- [x] **Fase 5 — Documentación Técnica:** Redactar documentación técnica completa en `README.md` (con capturas en `docs/img/`) siguiendo los 7 apartados exigidos.
 - [ ] **Fase 6 — Preparación de Defensa:** Practicar trazabilidad de acciones y diagnóstico rápido con DevTools (`Console` + `Network`).
 
 ---
