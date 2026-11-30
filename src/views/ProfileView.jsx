@@ -36,17 +36,15 @@ export default function ProfileView() {
     return <p className="status-msg">No hay datos de perfil disponibles.</p>;
   }
 
+  const fullName = [profile.name, profile.lastname].filter(Boolean).join(" ").trim();
+
   return (
     <section className="card profile-card">
-      <h1>Mi Perfil</h1>
+      <h1>{fullName ? `Perfil de ${fullName}` : "Mi Perfil"}</h1>
 
       <div className="profile-grid">
         <p>
           <User size={16} /> <strong>Usuario:</strong> {profile.username}
-        </p>
-        <p>
-          <strong>Nombre completo:</strong>{" "}
-          {[profile.name, profile.lastname].filter(Boolean).join(" ") || "No especificado"}
         </p>
         <p>
           <Mail size={16} /> <strong>Email:</strong> {profile.email || "No especificado"}
