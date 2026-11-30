@@ -1,6 +1,6 @@
 # Constitución del Proyecto — `frontend-citas` (Opción C: Nivel Avanzado)
 
-- **Versión:** `1.1.0`
+- **Versión:** `1.2.0`
 - **Fecha de ratificación:** `2026-11-25`
 - **Última actualización:** `2026-11-30`
 - **Proyecto:** Aplicación Web RESTful para Gestión de Citas Médicas (`frontend-citas` ↔ `api-citas-flask`)
@@ -84,11 +84,11 @@ Todos los endpoints marcados con **JWT** requieren la cabecera `Authorization: B
 | 3 | Usuarios | `GET` | `/profile` | Sí | Ninguno | `200` `{ username, name, lastname, email, phone, date }` | [x] |
 | 4 | Centros | `GET` | `/centers` | Sí | Ninguno | `200` `[{ name, address, phone }]` | [x] |
 | 5 | Centros | `POST` | `/centers` | Sí | `{ name*, address*, phone }` | `201` `{ msg }` / `409` / `422` | [x] |
-| 6 | Citas | `GET` | `/dates` | Sí | Ninguno | `200` `[{ username, date, center, created_at }]` | [ ] |
-| 7 | Citas | `GET` | `/date/getByUser` | Sí | Ninguno | `200` `[{ username, date, center, created_at }]` | [ ] |
-| 8 | Citas | `POST` | `/date/getByDay` | Sí | `{ day* ("DD/MM/YYYY") }` | `200` `[{ username, date, center, created_at }]` | [ ] |
-| 9 | Citas | `POST` | `/date/create` | Sí | `{ center*, date* ("DD/MM/YYYY HH:00:00") }` | `201` `{ msg }` / `400` / `409` / `422` | [ ] |
-| 10 | Citas | `POST` | `/date/delete` | Sí | `{ center*, date* ("DD/MM/YYYY HH:00:00") }` | `200` `{ msg }` / `401` / `404` | [ ] |
+| 6 | Citas | `GET` | `/dates` | Sí | Ninguno | `200` `[{ username, date, center, created_at }]` | [x] |
+| 7 | Citas | `GET` | `/date/getByUser` | Sí | Ninguno | `200` `[{ username, date, center, created_at }]` | [x] |
+| 8 | Citas | `POST` | `/date/getByDay` | Sí | `{ day* ("DD/MM/YYYY") }` | `200` `[{ username, date, center, created_at }]` | [x] |
+| 9 | Citas | `POST` | `/date/create` | Sí | `{ center*, date* ("DD/MM/YYYY HH:00:00") }` | `201` `{ msg }` / `400` / `409` / `422` | [x] |
+| 10 | Citas | `POST` | `/date/delete` | Sí | `{ center*, date* ("DD/MM/YYYY HH:00:00") }` | `200` `{ msg }` / `401` / `404` | [x] |
 
 > **Nota técnica importante sobre verbos HTTP (para documentación y defensa):**
 > El backend expone `/date/delete` mediante `POST` (borrado lógico marcando `cancel: 1`) y `/date/getByDay` mediante `POST` con cuerpo JSON en lugar de `DELETE` o `GET` con query params. El frontend DEBE respetar exactamente los métodos y formatos de fecha (`DD/MM/YYYY` y `DD/MM/YYYY HH:00:00`) definidos por la API, y documentar esta particularidad en la memoria técnica.
@@ -113,11 +113,11 @@ Todos los endpoints marcados con **JWT** requieren la cabecera `Authorization: B
 - [x] **Fase 3.5 — Utilidades (`src/utils/`):**
   - Formateadores de fecha con `dayjs` (`DD/MM/YYYY` y `DD/MM/YYYY HH:00:00`)
   - Esquemas de validación con `zod` para registro, login, centros y citas
-- [ ] **Fase 4 — Interfaz de Usuario (`src/views/` y `src/components/`):**
+- [x] **Fase 4 — Interfaz de Usuario (`src/views/` y `src/components/`):**
   - [x] Vistas de Login / Registro y protección de rutas/vistas autenticadas (`LoginView.jsx`, `ProtectedRoute.jsx`)
   - [x] Vista de Perfil (`/profile`)
   - [x] Gestión de Centros (listado + creación)
-  - [ ] Gestión de Citas (mis citas, todas las citas, filtro por día, crear cita, cancelar cita con `sweetalert2`)
+  - [x] Gestión de Citas (mis citas, todas las citas, filtro por día, crear cita, cancelar cita con `sweetalert2`)
 - [ ] **Fase 5 — Documentación Técnica:** Redactar `DOCUMENTACION_TECNICA.md` (o PDF) siguiendo los 7 apartados exigidos.
 - [ ] **Fase 6 — Preparación de Defensa:** Practicar trazabilidad de acciones y diagnóstico rápido con DevTools (`Console` + `Network`).
 
