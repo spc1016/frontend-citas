@@ -9,7 +9,12 @@ import {
   getMyAppointments,
 } from "../services/citasService";
 import { getCenters } from "../services/centrosService";
-import { formatToApiDate, formatToApiDateTime } from "../utils/dateUtils";
+import {
+  formatToApiDate,
+  formatToApiDateTime,
+  getTodayInputDate,
+  isPastHourForDay,
+} from "../utils/dateUtils";
 import { appointmentSchema, validateForm } from "../utils/validators";
 
 const AVAILABLE_HOURS = [
@@ -201,6 +206,7 @@ export default function AppointmentsView() {
               id="appt-day"
               name="day"
               type="date"
+              min={getTodayInputDate()}
               value={formData.day}
               onChange={handleFormChange}
             />
@@ -215,7 +221,7 @@ export default function AppointmentsView() {
               onChange={handleFormChange}
             >
               {AVAILABLE_HOURS.map((h) => (
-                <option key={h} value={h}>
+                <option key={h} value={h} disabled={isPastHourForDay(formData.day, h)}>
                   {h}:00
                 </option>
               ))}

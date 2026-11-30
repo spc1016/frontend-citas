@@ -32,3 +32,27 @@ export function formatDateForInput(apiDate) {
   if (!parsed.isValid()) return "";
   return parsed.format("YYYY-MM-DD");
 }
+
+export function getTodayInputDate() {
+  return dayjs().format("YYYY-MM-DD");
+}
+
+export function isPastApiDateTime(apiDateTime) {
+  if (!apiDateTime) return false;
+  const parsed = dayjs(apiDateTime, "DD/MM/YYYY HH:00:00", true);
+  if (!parsed.isValid()) return false;
+  return parsed.isBefore(dayjs());
+}
+
+export function isPastHourForDay(dayInput, hour) {
+  if (!dayInput || hour === undefined || hour === null || hour === "") {
+    return false;
+  }
+  const numericHour = Number(hour);
+  if (Number.isNaN(numericHour)) return false;
+
+  const parsed = dayjs(dayInput, "YYYY-MM-DD", true);
+  if (!parsed.isValid()) return false;
+
+  return parsed.hour(numericHour).minute(0).second(0).isBefore(dayjs());
+}

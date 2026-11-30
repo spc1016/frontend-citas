@@ -1,4 +1,5 @@
 import {z} from "zod";
+import { isPastApiDateTime } from "./dateUtils";
 
 const API_DATE_REGEX = /^\d{2}\/\d{2}\/\d{4}$/;
 const API_DATETIME_REGEX = /^\d{2}\/\d{2}\/\d{4} \d{2}:00:00$/;
@@ -50,6 +51,10 @@ export const appointmentSchema = z.object({
     .regex(
       API_DATETIME_REGEX,
       "Debes indicar una fecha y hora válidas (DD/MM/YYYY HH:00:00)"
+    )
+    .refine(
+      (val) => !isPastApiDateTime(val),
+      "No puedes reservar una cita en una fecha y hora anterior a la actual"
     ),
 });
 
