@@ -1,8 +1,8 @@
 # Constitución del Proyecto — `frontend-citas` (Opción C: Nivel Avanzado)
 
-- **Versión:** `1.3.0`
+- **Versión:** `1.4.0`
 - **Fecha de ratificación:** `2026-11-25`
-- **Última actualización:** `2026-11-30`
+- **Última actualización:** `2026-12-10`
 - **Proyecto:** Aplicación Web RESTful para Gestión de Citas Médicas (`frontend-citas` ↔ `api-citas-flask`)
 
 ---
@@ -25,7 +25,7 @@ El código del frontend DEBE respetar una separación estricta por capas dentro 
 La URL base del backend NUNCA DEBE escribirse de forma literal en los servicios ni componentes; DEBE leerse desde `.env` mediante `import.meta.env.VITE_API_URL`. El envío del token JWT (`Authorization: Bearer <token>`) DEBE gestionarse de forma centralizada en el interceptor de petición de `src/services/apiClient.js`.
 
 ### Principio V — Librerías Externas con Valor Real
-El proyecto DEBE integrar al menos **3 librerías externas instaladas vía NPM** (sin contar `react`, `react-dom` ni `axios`), cada una resolviendo una necesidad funcional real y verificable en la aplicación. Actualmente se han seleccionado **4 librerías externas** que superan este requisito mínimo.
+El proyecto DEBE integrar al menos **3 librerías externas instaladas vía NPM** (sin contar `react`, `react-dom` ni `axios`), cada una resolviendo una necesidad funcional real y verificable en la aplicación. Actualmente se han seleccionado **6 librerías externas** que superan ampliamente este requisito mínimo.
 
 ### Principio VI — Rigor en Flujo Asíncrono, Validación y UX
 Todas las llamadas a la API DEBEN usar `async / await` dentro de bloques `try / catch`, gestionando estados claros en la interfaz (cargando, lista vacía, éxito y error). Los formularios DEBEN validarse antes de enviarse al backend (`zod`), las fechas DEBEN formatearse de forma consistente (`dayjs`) y las acciones destructivas como cancelar citas DEBEN requerir confirmación explícita del usuario (`sweetalert2`).
@@ -48,11 +48,13 @@ El proyecto DEBE acompañarse de documentación técnica completa (`DOCUMENTACIO
 - **Framework y Bundler:** React `^19.3.1` (`react`, `react-dom`) + Vite `^8.3.6` (JavaScript).
 - **Cliente HTTP:** Axios `^1.21.1` *(no cuenta para el mínimo de 3 librerías externas)*.
 - **Variables de entorno (`.env`):** `VITE_API_URL=http://localhost:5001`.
-- **Librerías externas obligatorias vía NPM (4 instaladas):**
+- **Librerías externas obligatorias vía NPM (6 instaladas):**
   1. `dayjs` (`^1.11.23`) — Formateo, parseo y manejo de fechas (`DD/MM/YYYY` y `DD/MM/YYYY HH:00:00`).
-  2. `sweetalert2` (`^11.26.26`) — Modales de confirmación (cancelación de citas) y alertas de éxito/error.
-  3. `lucide-react` (`^1.80.0`) — Iconografía limpia para botones, navegación y estados.
-  4. `zod` (`^4.6.7`) — Validación de esquemas en formularios antes de enviar peticiones `POST`.
+  2. `sweetalert2` (`^11.26.26`) — Modales de confirmación explícita para acciones destructivas (cancelación de citas).
+  3. `sonner` (`^2.0.8`) — Notificaciones *toast* ligeras y no bloqueantes para feedback de éxito, información y error.
+  4. `lucide-react` (`^1.80.0`) — Iconografía limpia para botones, navegación y estados.
+  5. `zod` (`^4.6.7`) — Validación de esquemas en formularios antes de enviar peticiones `POST`.
+  6. `tailwindcss` + `@tailwindcss/vite` (`^4.3.5`) — Framework CSS *utility-first* integrado en Vite con tokens de diseño en `src/index.css`.
 
 ### Estructura de Carpetas del Frontend (`frontend-citas/`)
 ```text
@@ -68,7 +70,7 @@ frontend-citas/
     ├── components/      # Componentes reutilizables (.jsx)
     ├── views/           # Vistas principales (.jsx)
     ├── utils/           # Helpers puros: fechas, validadores zod, helpers de sesión (.js)
-    └── styles/          # Hojas de estilo modulares (.css)
+    └── index.css        # Entrada de Tailwind CSS v4 y tokens @theme
 ```
 
 ---

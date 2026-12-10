@@ -231,8 +231,8 @@ frontend-citas/
 ├── docs/img/             # Capturas de evidencia
 └── src/
     ├── main.jsx
-    ├── App.jsx           # Estado de sesión y navegación entre vistas
-    ├── index.css         # Reset global
+    ├── App.jsx           # Estado de sesión, Toaster (Sonner) y navegación entre vistas
+    ├── index.css         # Entrada de Tailwind CSS v4 y tokens @theme
     ├── services/
     │   ├── apiClient.js       # Instancia Axios con VITE_API_URL + interceptor JWT
     │   ├── authService.js     # login, register, logout, isAuthenticated
@@ -246,30 +246,29 @@ frontend-citas/
     ├── components/
     │   ├── Navbar.jsx         # Navegación principal y cierre de sesión
     │   └── ProtectedRoute.jsx # Protección de vistas autenticadas
-    ├── views/
-    │   ├── LoginView.jsx      # Inicio de sesión y registro
-    │   ├── ProfileView.jsx    # Datos del usuario autenticado
-    │   ├── CentersView.jsx    # Listado y creación de centros médicos
-    │   └── AppointmentsView.jsx # Mis citas, todas, filtro por día, crear y cancelar
-    └── styles/
-        ├── variables.css      # Tokens CSS globales
-        └── components.css     # Estilos modulares de componentes y layouts
+    └── views/
+        ├── LoginView.jsx      # Inicio de sesión y registro
+        ├── ProfileView.jsx    # Datos del usuario autenticado
+        ├── CentersView.jsx    # Listado y creación de centros médicos
+        └── AppointmentsView.jsx # Mis citas, todas, filtro por día, crear y cancelar
 ```
 
 ### Flujo de Datos Completo (Ejemplo: Crear Cita)
-`Evento onSubmit (AppointmentsView.jsx)` → `formatToApiDateTime (dayjs)` → `validateForm(appointmentSchema) (zod)` → `citasService.createAppointment()` → `apiClient.post("/date/create")` *(con interceptor `Authorization: Bearer <token>`)* → `Flask + MongoDB` → `Swal.fire()` + recarga de estado en React.
+`Evento onSubmit (AppointmentsView.jsx)` → `formatToApiDateTime (dayjs)` → `validateForm(appointmentSchema) (zod)` → `citasService.createAppointment()` → `apiClient.post("/date/create")` *(con interceptor `Authorization: Bearer <token>`)* → `Flask + MongoDB` → `toast.success() (sonner)` + recarga de estado en React.
 
 ---
 
 ## 6. Justificación de las Librerías Externas (NPM)
 
-Además de `react`, `react-dom` y `axios`, el proyecto integra **4 librerías externas vía NPM** (superando el requisito mínimo de 3), cada una resolviendo una necesidad funcional concreta:
+Además de `react`, `react-dom` y `axios`, el proyecto integra **6 librerías externas vía NPM** (superando el requisito mínimo de 3), cada una resolviendo una necesidad funcional concreta:
 
 | Librería | Versión | Propósito en la aplicación | Archivos donde se usa |
 | :--- | :---: | :--- | :--- |
+| **`tailwindcss` + `@tailwindcss/vite`** | `^4.3.5` | Framework CSS *utility-first* integrado directamente en Vite con tokens `@theme` para diseñar toda la interfaz responsiva sin CSS duplicado. | `vite.config.js`, `src/index.css`, `App.jsx`, `Navbar.jsx` y todas las vistas |
+| **`sonner`** | `^2.0.8` | Notificaciones *toast* no bloqueantes para informar al usuario tras login, registro, cierre de sesión, creación/cancelación y errores de API. | `App.jsx`, `LoginView.jsx`, `CentersView.jsx`, `AppointmentsView.jsx` |
 | **`dayjs`** | `^1.11.23` | Formateo y validación estricta de fechas (`DD/MM/YYYY` y `DD/MM/YYYY HH:00:00`) adaptando los `<input type="date">` al contrato exacto de Flask. | `src/utils/dateUtils.js`, `LoginView.jsx`, `AppointmentsView.jsx` |
 | **`zod`** | `^4.6.7` | Validación declarativa de esquemas (`loginSchema`, `registerSchema`, `centerSchema`, `appointmentSchema`) con `safeParse` antes de enviar peticiones `POST`. | `src/utils/validators.js`, `LoginView.jsx`, `CentersView.jsx`, `AppointmentsView.jsx` |
-| **`sweetalert2`** | `^11.26.26` | Modales de confirmación explícita antes de acciones destructivas (cancelar citas) y notificaciones claras de éxito/error. | `LoginView.jsx`, `CentersView.jsx`, `AppointmentsView.jsx` |
+| **`sweetalert2`** | `^11.26.26` | Modales bloqueantes de confirmación explícita antes de acciones destructivas (cancelar citas). | `AppointmentsView.jsx` |
 | **`lucide-react`** | `^1.80.0` | Iconografía vectorial ligera y uniforme para la barra de navegación, formularios, tarjetas y botones de acción. | `Navbar.jsx`, `LoginView.jsx`, `ProfileView.jsx`, `CentersView.jsx`, `AppointmentsView.jsx` |
 
 ---
