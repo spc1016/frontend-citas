@@ -25,7 +25,7 @@ El código del frontend DEBE respetar una separación estricta por capas dentro 
 La URL base del backend NUNCA DEBE escribirse de forma literal en los servicios ni componentes; DEBE leerse desde `.env` mediante `import.meta.env.VITE_API_URL`. El envío del token JWT (`Authorization: Bearer <token>`) DEBE gestionarse de forma centralizada en el interceptor de petición de `src/services/apiClient.js`.
 
 ### Principio V — Librerías Externas con Valor Real
-El proyecto DEBE integrar al menos **3 librerías externas instaladas vía NPM** (sin contar `react`, `react-dom` ni `axios`), cada una resolviendo una necesidad funcional real y verificable en la aplicación. Actualmente se han seleccionado **6 librerías externas** que superan ampliamente este requisito mínimo.
+El proyecto DEBE integrar al menos **3 librerías externas instaladas vía NPM** (sin contar `react`, `react-dom` ni `axios`), cada una resolviendo una necesidad funcional real y verificable en la aplicación. Actualmente se han seleccionado **6 librerías externas**.
 
 ### Principio VI — Rigor en Flujo Asíncrono, Validación y UX
 Todas las llamadas a la API DEBEN usar `async / await` dentro de bloques `try / catch`, gestionando estados claros en la interfaz (cargando, lista vacía, éxito y error). Los formularios DEBEN validarse antes de enviarse al backend (`zod`), las fechas DEBEN formatearse de forma consistente (`dayjs`) y las acciones destructivas como cancelar citas DEBEN requerir confirmación explícita del usuario (`sweetalert2`).
