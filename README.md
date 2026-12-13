@@ -1,6 +1,6 @@
 # `frontend-citas` — Aplicación Web RESTful para Gestión de Citas Médicas
 
-Frontend desarrollado con **React + Vite** que integra el **100% de los endpoints (10/10)** expuestos por la API RESTful [`api-citas-flask`](http://localhost:5001/apidocs/) con autenticación **JWT**, validación declarativa de formularios, formateo estricto de fechas y confirmación explícita en acciones destructivas.
+Frontend desarrollado con **React + Vite** que integra el **100% de los endpoints (10/10)** expuestos por la API RESTful [`api-citas-flask`](https://github.com/andriufit/api-citas-flask) con autenticación **JWT**, validación declarativa de formularios, formateo estricto de fechas y confirmación explícita en acciones destructivas.
 
 ---
 
@@ -135,7 +135,7 @@ Todos los endpoints marcados con **JWT: Sí** requieren la cabecera `Authorizati
 
 // 201 Created -> Response
 {
-  "msg": "Usuario registrado correctamente"
+  "msg": "Usuario creado correctamente"
 }
 ```
 
@@ -305,4 +305,4 @@ Se observa la respuesta `200 OK` a través de `nginx/1.31.10`, el encabezado COR
 | 2 | **10 errores `preserve-caught-error` en `src/services/`** | ESLint 10 (`@eslint/js` recommended) exige preservar el error original cuando se lanza una nueva instancia `Error` dentro de un bloque `catch`. | Se actualizó cada bloque `catch` a `throw new Error(message, { cause: error });`, dejando `npm run lint` con 0 errores. |
 | 3 | **Error `set-state-in-effect` en `CentersView.jsx`** | `eslint-plugin-react-hooks` v7 bloquea llamadas directas en `useEffect` a funciones externas que invocan `setState` síncronamente antes del `await`. | Se encapsuló la carga inicial dentro de `useEffect` con una bandera `cancelled` de limpieza al desmontar el componente. |
 | 4 | **Parseo de fechas `"DD/MM/YYYY"` en `dayjs`** | Sin activar `customParseFormat`, `dayjs` interpreta cadenas por defecto en formato ISO/US y falla con `"DD/MM/YYYY"`. | Se importó el plugin y se registró con `dayjs.extend(customParseFormat)` en `src/utils/dateUtils.js`. |
-| 5 | **Conflictos de estilos por defecto de Vite** | `src/index.css` incluía reglas del proyecto inicial (`h1` de `56px`, `#root` centrado) que rompían el diseño de la interfaz clínica. | Se sustituyó por un reset limpio en `src/index.css` y hojas modulares en `src/styles/variables.css` y `src/styles/components.css`. |
+| 5 | **Conflictos de estilos por defecto de Vite** | `src/index.css` incluía reglas del proyecto inicial (`h1` de `56px`, `#root` centrado) que rompían el diseño de la interfaz clínica. | Se sustituyó por una configuración limpia de **Tailwind CSS v4** (`@import "tailwindcss";` y tokens `@theme`) en `src/index.css`. |

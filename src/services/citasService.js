@@ -10,6 +10,7 @@ export async function getAllAppointments() {
     return data;
   } catch (error) {
     const message =
+      error.response?.data?.error ||
       error.response?.data?.msg ||
       "No se pudieron obtener todas las citas.";
     throw new Error(message, { cause: error });
@@ -26,6 +27,7 @@ export async function getMyAppointments() {
     return data;
   } catch (error) {
     const message =
+      error.response?.data?.error ||
       error.response?.data?.msg ||
       "No se pudieron obtener tus citas.";
     throw new Error(message, { cause: error });
@@ -43,6 +45,7 @@ export async function getAppointmentsByDay(day) {
     return data;
   } catch (error) {
     const message =
+      error.response?.data?.error ||
       error.response?.data?.msg ||
       "No se pudieron filtrar las citas por día.";
     throw new Error(message, { cause: error });
@@ -60,6 +63,7 @@ export async function createAppointment(appointmentData) {
     return data;
   } catch (error) {
     const message =
+      error.response?.data?.error ||
       error.response?.data?.msg ||
       "No se pudo crear la cita médica.";
     throw new Error(message, { cause: error });
@@ -77,6 +81,7 @@ export async function deleteAppointment(appointmentData) {
     return data;
   } catch (error) {
     const message =
+      error.response?.data?.error ||
       error.response?.data?.msg ||
       "No se pudo cancelar la cita médica.";
     throw new Error(message, { cause: error });
